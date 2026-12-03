@@ -1,72 +1,61 @@
 ---
-import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
-import { getListPage } from "@/lib/contentParser.astro";
 import PageHeader from "@/partials/PageHeader.astro";
-
-const contactIndex = await getListPage("contact", "-index");
-const { contact_form_action }: { contact_form_action: string } = config.params;
-const { title, description, meta_title, image } = contactIndex.data;
-
-if (contactIndex.data.draft) {
-  return Astro.redirect("/404");
-}
 ---
 
 <Base
-  title={title}
-  meta_title={meta_title}
-  description={description}
-  image={image}
+  title="Contact"
+  meta_title="Contact Diego Sandoval | Freelance Software Development"
+  description="Discuss scoped freelance projects involving .NET, APIs, SQL Server, or automation."
 >
-  <PageHeader title={title} />
+  <PageHeader title="Contact" />
   <section class="section-sm">
     <div class="container">
-      <div class="row">
-        <div class="mx-auto md:col-10 lg:col-6">
-          <form action={contact_form_action} method="POST">
-            <div class="mb-6">
-              <label for="name" class="form-label">
-                Full Name <span class="text-red-500">*</span>
-              </label>
-              <input
-                id="name"
-                name="name"
-                class="form-input"
-                placeholder="John Doe"
-                type="text"
-                required
-              />
-            </div>
-            <div class="mb-6">
-              <label for="email" class="form-label">
-                Working Mail <span class="text-red-500">*</span>
-              </label>
-              <input
-                id="email"
-                name="email"
-                class="form-input"
-                placeholder="john.doe@email.com"
-                type="email"
-                required
-              />
-            </div>
-            <div class="mb-6">
-              <label for="message" class="form-label">
-                Anything else? <span class="text-red-500">*</span>
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                class="form-input"
-                placeholder="Message goes here..."
-                required
-                rows="8"></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Submit</button>
-          </form>
-        </div>
+      <div class="mx-auto max-w-2xl">
+        <p class="mb-5">Have a software issue or a small project? Tell me what you need, your current technology, and your preferred timeframe. I work remotely in English and Spanish.</p>
+        <p class="mb-8">You can also email me directly at <a class="underline" href="mailto:sandovaldiego21@gmail.com">sandovaldiego21@gmail.com</a>.</p>
+        <form id="project-inquiry" class="rounded-xl border border-border p-6 dark:border-darkmode-border">
+          <div class="mb-6">
+            <label for="name" class="form-label">Your Name <span class="text-red-500">*</span></label>
+            <input id="name" name="name" class="form-input" placeholder="Your name" type="text" required />
+          </div>
+          <div class="mb-6">
+            <label for="email" class="form-label">Email <span class="text-red-500">*</span></label>
+            <input id="email" name="email" class="form-input" placeholder="you@company.com" type="email" required />
+          </div>
+          <div class="mb-6">
+            <label for="service" class="form-label">What do you need help with?</label>
+            <select id="service" name="service" class="form-input">
+              <option>.NET bug fix or improvement</option>
+              <option>REST API integration</option>
+              <option>SQL Server</option>
+              <option>Workflow automation</option>
+              <option>Other software project</option>
+            </select>
+          </div>
+          <div class="mb-6">
+            <label for="message" class="form-label">Project Details <span class="text-red-500">*</span></label>
+            <textarea id="message" name="message" class="form-input" placeholder="Describe your problem, desired outcome and timeline..." required rows="6"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Prepare Email</button>
+          <p class="mt-4 text-sm">This opens your email application with the details filled in. Review the message and press Send there. No details are sent from this website.</p>
+        </form>
       </div>
     </div>
   </section>
 </Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>("#project-inquiry");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const formData = new FormData(form);
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const service = String(formData.get("service") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+    const subject = `Freelance inquiry: ${service}`;
+    const body = `Name: ${name}\nEmail: ${email}\nService: ${service}\n\nProject details:\n${message}`;
+    window.location.href = `mailto:sandovaldiego21@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

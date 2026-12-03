@@ -1,12 +1,12 @@
 ---
 banner:
-  title: "Software Developer | .NET, C# & Web Applications"
-  content: "Personal portfolio showcasing my experience building, maintaining, and modernizing web applications, APIs, backend services, and business systems."
+  title: "Software Developer | .NET, APIs & Business Automation"
+  content: "I help businesses fix software issues, integrate APIs, and automate repetitive workflows. Experienced in .NET, C#, and SQL Server. Open to scoped freelance projects."
   image: "/images/banner.png"
   button:
     enable: true
-    label: "View My Projects 🚀"
-    link: "/projects"
+    label: "Explore My Services"
+    link: "/services"
 
 features:
   - title: "About Me"

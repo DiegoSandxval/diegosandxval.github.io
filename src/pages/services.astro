@@ -1,0 +1,38 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+
+const services = [
+  { name: "Fix and improve .NET applications", description: "Debug existing ASP.NET Core / MVC applications, identify root causes and implement targeted improvements.", deliverables: "Issue analysis, implemented fix, and a short handover summary.", icon: "01" },
+  { name: "Build or integrate REST APIs", description: "Add endpoints, connect third-party services, validate requests and document integrations.", deliverables: "Working integration, endpoint documentation and basic verification.", icon: "02" },
+  { name: "SQL Server troubleshooting", description: "Review queries, stored procedures and data-access issues in business applications.", deliverables: "Recommended changes, tested SQL updates and clear notes.", icon: "03" },
+  { name: "Business workflow automation", description: "Automate repeatable workflows using tools such as n8n or Power Automate, where appropriate.", deliverables: "Configured workflow, a short walkthrough and handover instructions.", icon: "04" },
+];
+---
+
+<Base title="Freelance Services" meta_title="Freelance .NET & Automation Services | Diego Sandoval" description="Scoped freelance development for .NET applications, REST APIs, SQL Server and business automation.">
+  <PageHeader title="Freelance Services" />
+  <section class="section-sm">
+    <div class="container">
+      <div class="mx-auto max-w-3xl text-center mb-12">
+        <p class="text-lg">Need a bug fixed, an API connected, or a repetitive process simplified? I work on clearly defined software tasks for businesses and teams.</p>
+        <p class="mt-4 text-sm">Based in El Salvador · Remote collaboration · Spanish & English</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        {services.map((service) => (
+          <article class="rounded-xl border border-border p-7 dark:border-darkmode-border">
+            <span class="mb-4 inline-flex rounded-lg bg-light px-3 py-2 text-sm font-semibold dark:bg-darkmode-light">{service.icon}</span>
+            <h2 class="h4 mb-3">{service.name}</h2>
+            <p class="mb-4">{service.description}</p>
+            <p class="text-sm"><strong>Typical handover:</strong> {service.deliverables}</p>
+          </article>
+        ))}
+      </div>
+      <div class="mt-14 rounded-xl bg-light p-8 text-center dark:bg-darkmode-light md:p-12">
+        <h2 class="h3 mb-4">Have a small project in mind?</h2>
+        <p class="mx-auto mb-6 max-w-2xl">Share the problem, your tech stack, expected outcome and timeframe. I can review the scope and discuss a suitable fixed-price deliverable.</p>
+        <a class="btn btn-primary" href="/contact">Discuss Your Project</a>
+      </div>
+    </div>
+  </section>
+</Base>

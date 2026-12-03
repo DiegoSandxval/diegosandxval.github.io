@@ -5,6 +5,14 @@
       "url": "/"
     },
     {
+      "name": "Services",
+      "url": "/services"
+    },
+    {
+      "name": "Projects",
+      "url": "/projects"
+    },
+    {
       "name": "About",
       "url": "/about"
     },
@@ -14,6 +22,14 @@
     }
   ],
   "footer": [
+    {
+      "name": "Services",
+      "url": "/services"
+    },
+    {
+      "name": "Projects",
+      "url": "/projects"
+    },
     {
       "name": "About",
       "url": "/about"
